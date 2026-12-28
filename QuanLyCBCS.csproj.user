@@ -31,6 +31,24 @@
     <Compile Update="Forms\Home\FrmHome.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\Leave\FrmLeaveAnnualBalance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\Leave\FrmLeaveCalendar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\Leave\FrmLeaveDetail.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\Leave\FrmLeaveManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\Leave\FrmLeaveReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\Leave\FrmLeaveRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\MissionForms\FrmMissionDashboard.cs">
       <SubType>Form</SubType>
     </Compile>

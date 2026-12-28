@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using QuanLyCBCS.Models;
+using QuanLyCBCS.Models.Leave;
 
 namespace QuanLyCBCS.Data;
 
@@ -18,6 +19,14 @@ public class ApplicationDbContext : DbContext
         set;
     }
 
+    public DbSet<LeaveRequest> LeaveRequests
+    => Set<LeaveRequest>();
+
+    public DbSet<LeaveBalance> LeaveBalances
+        => Set<LeaveBalance>();
+
+    public DbSet<LeaveApprovalHistory> LeaveApprovalHistories
+        => Set<LeaveApprovalHistory>();
 
     protected override void OnConfiguring(
         DbContextOptionsBuilder optionsBuilder)
@@ -73,6 +82,63 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<UserPermission>()
             .HasIndex(x => new { x.UserId, x.PermissionId })
             .IsUnique();
+
+        // =====================================
+        // LEAVE REQUEST
+        // =====================================
+
+        modelBuilder.Entity<LeaveRequest>()
+            .HasOne(x => x.Personnel)
+            .WithMany()
+            .HasForeignKey(x => x.PersonnelId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<LeaveRequest>()
+            .HasIndex(x => new
+            {
+                x.PersonnelId,
+                x.StartDate,
+                x.EndDate
+            });
+
+        modelBuilder.Entity<LeaveRequest>()
+            .HasIndex(x => x.Status);
+
+        // =====================================
+        // LEAVE BALANCE
+        // =====================================
+
+        modelBuilder.Entity<LeaveBalance>()
+            .HasOne(x => x.Personnel)
+            .WithMany()
+            .HasForeignKey(x => x.PersonnelId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Mỗi CBCS chỉ có một bảng phép cho mỗi năm.
+        modelBuilder.Entity<LeaveBalance>()
+            .HasIndex(x => new
+            {
+                x.PersonnelId,
+                x.Year
+            })
+            .IsUnique();
+
+        // =====================================
+        // LEAVE APPROVAL HISTORY
+        // =====================================
+
+        modelBuilder.Entity<LeaveApprovalHistory>()
+            .HasOne(x => x.LeaveRequest)
+            .WithMany(x => x.ApprovalHistories)
+            .HasForeignKey(x => x.LeaveRequestId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<LeaveApprovalHistory>()
+            .HasIndex(x => new
+            {
+                x.LeaveRequestId,
+                x.ActionAt
+            });
     }
 
     public DbSet<Mission> Missions

@@ -1,8 +1,8 @@
 {
     "version":  "3.1.2",
     "packageFileName":  "QuanLyCBCS_Release_v3.1.2.zip",
-    "sha256":  "6D57173520ACC1971E75F56B6690CDD0357ACBCC0256FC660C2CC4CF166ECB94",
-    "releaseNotes":  "Hoàn thiện giao diện tải xuống bản cập nhật; đồng bộ phần trăm với tiến trình tải thực tế; cải thiện biểu tượng trạng thái tải và xác minh; tối ưu hiển thị thanh tiến trình và nút mở thư mục tải xuống.",
-    "publishedAtUtc":  "2026-11-10T05:49:36Z",
+    "sha256":  "BC54A23F8F0E59293F881F5FA2C53C3E6DC8142F9FEDC1CF800D134CE7C0CF74",
+    "releaseNotes":  "Fix loi va hoan thien chuc nang cap nhat ung dung.",
+    "publishedAtUtc":  "2026-11-10T09:32:55Z",
     "mandatory":  false
 }

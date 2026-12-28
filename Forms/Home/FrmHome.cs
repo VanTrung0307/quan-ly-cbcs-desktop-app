@@ -11,6 +11,7 @@ using QuanLyCBCS.Forms.Auth;
 using QuanLyCBCS.Forms.UserForms;
 using QuanLyCBCS.Forms.DataForms;
 using QuanLyCBCS.Forms.UpdateForms;
+using QuanLyCBCS.Forms.Leave;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -60,8 +61,9 @@ namespace QuanLyCBCS.Forms.Home
         // Giữ một phiên FrmPermissionManagement để nhúng trực tiếp vào tab Phân quyền.
         private FrmPermissionManagement? _permissionManagementForm;
 
-        // Giữ một phiên FrmUpComing riêng cho tab Nghỉ phép.
-        private FrnUpComing? _upComingForm;
+        // Giữ một phiên FrmLeaveManagement riêng cho tab Nghỉ phép.
+        // FrmUpdate vẫn được quản lý độc lập ở tab Cập nhật ứng dụng.
+        private FrmLeaveManagement? _leaveManagementForm;
 
         // Giữ một phiên FrmUpdate riêng cho tab Cập nhật ứng dụng.
         private FrmUpdate? _updateForm;
@@ -727,7 +729,7 @@ namespace QuanLyCBCS.Forms.Home
 
             if (pageName == "Nghỉ phép")
             {
-                ShowUpComingInContent();
+                ShowLeaveManagementInContent();
                 return;
             }
 
@@ -746,7 +748,7 @@ namespace QuanLyCBCS.Forms.Home
             DetachChangePasswordFromContent();
             DetachPermissionManagementFromContent();
             DetachBackRestoreFromContent();
-            DetachUpComingFromContent();
+            DetachLeaveManagementFromContent();
             DetachUpdateFromContent();
             pnlContent.Controls.Clear();
             Label lblTitle = new Label
@@ -787,7 +789,7 @@ namespace QuanLyCBCS.Forms.Home
             DetachChangePasswordFromContent();
             DetachPermissionManagementFromContent();
             DetachBackRestoreFromContent();
-            DetachUpComingFromContent();
+            DetachLeaveManagementFromContent();
             DetachUpdateFromContent();
             pnlContent.Controls.Clear();
 
@@ -867,7 +869,7 @@ namespace QuanLyCBCS.Forms.Home
             DetachChangePasswordFromContent();
             DetachPermissionManagementFromContent();
             DetachBackRestoreFromContent();
-            DetachUpComingFromContent();
+            DetachLeaveManagementFromContent();
             DetachUpdateFromContent();
             pnlContent.Controls.Clear();
 
@@ -971,7 +973,7 @@ namespace QuanLyCBCS.Forms.Home
             DetachChangePasswordFromContent();
             DetachPermissionManagementFromContent();
             DetachBackRestoreFromContent();
-            DetachUpComingFromContent();
+            DetachLeaveManagementFromContent();
             DetachUpdateFromContent();
             pnlContent.Controls.Clear();
 
@@ -1069,7 +1071,7 @@ namespace QuanLyCBCS.Forms.Home
             DetachChangePasswordFromContent();
             DetachPermissionManagementFromContent();
             DetachBackRestoreFromContent();
-            DetachUpComingFromContent();
+            DetachLeaveManagementFromContent();
             DetachUpdateFromContent();
             pnlContent.Controls.Clear();
 
@@ -1153,7 +1155,7 @@ namespace QuanLyCBCS.Forms.Home
             DetachChangePasswordFromContent();
             DetachPermissionManagementFromContent();
             DetachBackRestoreFromContent();
-            DetachUpComingFromContent();
+            DetachLeaveManagementFromContent();
             DetachUpdateFromContent();
             pnlContent.Controls.Clear();
 
@@ -1265,7 +1267,7 @@ namespace QuanLyCBCS.Forms.Home
             DetachChangePasswordFromContent();
             DetachPermissionManagementFromContent();
             DetachBackRestoreFromContent();
-            DetachUpComingFromContent();
+            DetachLeaveManagementFromContent();
             DetachUpdateFromContent();
             pnlContent.Controls.Clear();
 
@@ -1364,7 +1366,7 @@ namespace QuanLyCBCS.Forms.Home
             DetachChangePasswordFromContent();
             DetachPermissionManagementFromContent();
             DetachBackRestoreFromContent();
-            DetachUpComingFromContent();
+            DetachLeaveManagementFromContent();
             DetachUpdateFromContent();
             pnlContent.Controls.Clear();
 
@@ -1459,7 +1461,7 @@ namespace QuanLyCBCS.Forms.Home
                 DetachChangePasswordFromContent();
                 DetachPermissionManagementFromContent();
                 DetachBackRestoreFromContent();
-                DetachUpComingFromContent();
+                DetachLeaveManagementFromContent();
                 DetachUpdateFromContent();
                 pnlContent.Controls.Clear();
 
@@ -1567,7 +1569,7 @@ namespace QuanLyCBCS.Forms.Home
             DetachChangePasswordFromContent();
             DetachPermissionManagementFromContent();
             DetachBackRestoreFromContent();
-            DetachUpComingFromContent();
+            DetachLeaveManagementFromContent();
             DetachUpdateFromContent();
             pnlContent.Controls.Clear();
 
@@ -1632,19 +1634,19 @@ namespace QuanLyCBCS.Forms.Home
             }
         }
 
-        // Nhúng FrmUpComing vào pnlContent của tab Nghỉ phép.
-        // Giữ instance để bảo toàn trạng thái khi chuyển qua lại giữa các tab.
-        private void ShowUpComingInContent()
+        // Nhúng FrmLeaveManagement vào pnlContent của tab Nghỉ phép.
+        // Giữ nguyên instance khi chuyển tab để bảo toàn trạng thái màn hình.
+        private void ShowLeaveManagementInContent()
         {
             if (pnlContent == null)
                 return;
 
-            if (_upComingForm != null &&
-                !_upComingForm.IsDisposed &&
-                ReferenceEquals(_upComingForm.Parent, pnlContent))
+            if (_leaveManagementForm != null &&
+                !_leaveManagementForm.IsDisposed &&
+                ReferenceEquals(_leaveManagementForm.Parent, pnlContent))
             {
-                _upComingForm.Visible = true;
-                _upComingForm.BringToFront();
+                _leaveManagementForm.Visible = true;
+                _leaveManagementForm.BringToFront();
                 return;
             }
 
@@ -1657,15 +1659,15 @@ namespace QuanLyCBCS.Forms.Home
             DetachChangePasswordFromContent();
             DetachPermissionManagementFromContent();
             DetachBackRestoreFromContent();
-            DetachUpComingFromContent();
+            DetachLeaveManagementFromContent();
             DetachUpdateFromContent();
             pnlContent.Controls.Clear();
 
             try
             {
-                if (_upComingForm == null || _upComingForm.IsDisposed)
+                if (_leaveManagementForm == null || _leaveManagementForm.IsDisposed)
                 {
-                    _upComingForm = new FrnUpComing
+                    _leaveManagementForm = new FrmLeaveManagement
                     {
                         TopLevel = false,
                         FormBorderStyle = FormBorderStyle.None,
@@ -1679,46 +1681,46 @@ namespace QuanLyCBCS.Forms.Home
                         Margin = Padding.Empty
                     };
 
-                    _upComingForm.FormClosed += (sender, e) =>
+                    _leaveManagementForm.FormClosed += (sender, e) =>
                     {
-                        if (ReferenceEquals(sender, _upComingForm))
-                            _upComingForm = null;
+                        if (ReferenceEquals(sender, _leaveManagementForm))
+                            _leaveManagementForm = null;
                     };
                 }
 
-                pnlContent.Controls.Add(_upComingForm);
-                _upComingForm.Show();
-                _upComingForm.Visible = true;
-                _upComingForm.BringToFront();
+                pnlContent.Controls.Add(_leaveManagementForm);
+                _leaveManagementForm.Show();
+                _leaveManagementForm.Visible = true;
+                _leaveManagementForm.BringToFront();
             }
             catch (Exception ex)
             {
-                if (_upComingForm != null && !_upComingForm.IsDisposed)
+                if (_leaveManagementForm != null && !_leaveManagementForm.IsDisposed)
                 {
-                    _upComingForm.Dispose();
-                    _upComingForm = null;
+                    _leaveManagementForm.Dispose();
+                    _leaveManagementForm = null;
                 }
 
                 MessageBox.Show(
                     this,
-                    "Không thể hiển thị màn hình Nghỉ phép / Cập nhật ứng dụng trong FrmHome. Chi tiết: " + ex.Message,
+                    "Không thể hiển thị màn hình Nghỉ phép trong FrmHome. Chi tiết: " + ex.Message,
                     "Lỗi hiển thị",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
         }
 
-        // Tạm tháo FrmUpComing khi chuyển tab, không Dispose để giữ trạng thái màn hình.
-        private void DetachUpComingFromContent()
+        // Tạm tháo FrmLeaveManagement khi chuyển tab, không Dispose để giữ trạng thái màn hình.
+        private void DetachLeaveManagementFromContent()
         {
-            if (_upComingForm == null || _upComingForm.IsDisposed)
+            if (_leaveManagementForm == null || _leaveManagementForm.IsDisposed)
                 return;
 
             if (pnlContent != null &&
-                ReferenceEquals(_upComingForm.Parent, pnlContent))
+                ReferenceEquals(_leaveManagementForm.Parent, pnlContent))
             {
-                _upComingForm.Visible = false;
-                pnlContent.Controls.Remove(_upComingForm);
+                _leaveManagementForm.Visible = false;
+                pnlContent.Controls.Remove(_leaveManagementForm);
             }
         }
 
@@ -1747,7 +1749,7 @@ namespace QuanLyCBCS.Forms.Home
             DetachChangePasswordFromContent();
             DetachPermissionManagementFromContent();
             DetachBackRestoreFromContent();
-            DetachUpComingFromContent();
+            DetachLeaveManagementFromContent();
             DetachUpdateFromContent();
 
             pnlContent.Controls.Clear();
@@ -1828,7 +1830,7 @@ namespace QuanLyCBCS.Forms.Home
             DetachChangePasswordFromContent();
             DetachPermissionManagementFromContent();
             DetachBackRestoreFromContent();
-            DetachUpComingFromContent();
+            DetachLeaveManagementFromContent();
             DetachUpdateFromContent();
             pnlContent.SuspendLayout();
             pnlContent.Controls.Clear();
